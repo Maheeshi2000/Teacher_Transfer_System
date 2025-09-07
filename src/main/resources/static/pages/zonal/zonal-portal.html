@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Zonal Director Portal</title>
+  <link rel="stylesheet" href="../css/style.css">
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f4f6f9;
+      margin: 0;
+    }
+    header, footer {
+      background: #0C3C3C;
+      color: white;
+      padding: 15px;
+      text-align: center;
+    }
+    main { padding: 20px; max-width: 1200px; margin: auto; }
+    h2 { text-align: center; color: #0C3C3C; margin-bottom: 25px; }
+    .portal-cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 20px;
+    }
+    .card {
+      background: #fff;
+      border-radius: 10px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+      text-align: center;
+      padding: 20px;
+      transition: transform 0.2s;
+    }
+    .card:hover { transform: translateY(-5px); }
+    .card img {
+      width: 80px;
+      height: 80px;
+      margin-bottom: 15px;
+    }
+    .card h3 { color: #0C3C3C; margin: 10px 0; }
+    .card p { font-size: 14px; color: #555; margin-bottom: 15px; }
+    .btn {
+      display: inline-block;
+      padding: 10px 15px;
+      background: #0C3C3C;
+      color: #fff;
+      border-radius: 6px;
+      text-decoration: none;
+      transition: 0.3s;
+    }
+    .btn:hover { background: #45D27A; }
+  </style>
+</head>
+<body>
+<header>
+  <h1>Zonal Director Portal</h1>
+</header>
+
+<main>
+  <h2>Welcome to Zonal Director Portal</h2>
+
+  <section class="portal-cards">
+    <div class="card">
+      <img src="https://cdn-icons-png.flaticon.com/512/3135/3135715.png" alt="Approve Transfers">
+      <h3>Approve Transfers</h3>
+      <p>Review and approve teacher transfer requests within your zone.</p>
+      <a href="zonal-approvals.html" class="btn">Review</a>
+    </div>
+
+    <div class="card">
+      <img src="https://cdn-icons-png.flaticon.com/512/992/992651.png" alt="Manage Transfers">
+      <h3>Manage Transfers</h3>
+      <p>Oversee ongoing transfers, update statuses, and track progress.</p>
+      <a href="zonal-transfer.html" class="btn">Manage</a>
+    </div>
+
+    <div class="card">
+      <img src="https://cdn-icons-png.flaticon.com/512/2965/2965879.png" alt="View Schools">
+      <h3>View Schools</h3>
+      <p>Access school details under your jurisdiction and monitor vacancies.</p>
+      <a href="zonal-schools-view.html" class="btn">View</a>
+    </div>
+
+    <div class="card">
+      <img src="https://cdn-icons-png.flaticon.com/512/1828/1828490.png" alt="Logout">
+      <h3>Logout</h3>
+      <p>Securely exit the portal and return to the login page.</p>
+      <form action="/logout" method="post" style="display:inline">
+  <button type="submit" class="btn danger">Logout</button>
+</form>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <p>© 2025 Central Province Education Ministry | Quick Links</p>
+</footer>
+</body>
+</html>

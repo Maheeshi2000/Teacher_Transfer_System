@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang='en'>
+<head>
+  <meta charset='UTF-8'/>
+  <meta name='viewport' content='width=device-width, initial-scale=1'/>
+  <title>Department of Education – Central Province</title>
+  <link rel='preconnect' href='https://fonts.googleapis.com'>
+  <link rel='preconnect' href='https://fonts.gstatic.com' crossorigin>
+  <link href='https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap' rel='stylesheet'>
+  <link rel='stylesheet' href='assets/css/style.css?v=17'/>
+</head>
+<body>
+
+<!-- 🔹 Top bar -->
+<div class='topbar'>
+  <div class='container bar'>
+    <div>Central Province – Department of Education</div>
+    <div class='lang'>
+      <a href='index.html' class='active'>English</a>
+      <a href='si/index.html'>සිංහල</a>
+      <a href='ta/index.html'>தமிழ்</a>
+    </div>
+  </div>
+</div>
+
+<!-- 🔹 Header -->
+<div class='site-header'>
+  <div class='container bar'>
+    <a class='branding' href='index.html'>
+      <img class='logo' src='https://upload.wikimedia.org/wikipedia/commons/thumb/1/1b/Emblem_of_Sri_Lanka.svg/120px-Emblem_of_Sri_Lanka.svg.png' alt='Logo'>
+      <div>
+        <div class='title'>Department of Education</div>
+        <div class='subtitle'>Central Province</div>
+      </div>
+    </a>
+
+    <!-- ✅ Fixed Navigation -->
+    <nav class='nav'>
+      <ul>
+        <li><a href='index.html'>Home</a></li>
+        <li><a href='pages/about.html'>About Us</a></li>
+        <li><a href='pages/circulars.html'>Circulars</a></li>
+        <li><a href='pages/contact.html'>Contact Us</a></li>
+        <li><a href='pages/loging.html'>Login</a></li>
+      </ul>
+    </nav>
+  </div>
+
+  <!-- ✅ Mobile Nav (matches main nav) -->
+  <div id='mobileNav' class='mobile'>
+    <a href='index.html'>Home</a>
+    <a href='pages/about.html'>About Us</a>
+    <a href='pages/circulars.html'>Circulars</a>
+    <a href='pages/contact.html'>Contact</a>
+    <a href='pages/loging.html'>Loging</a>
+  </div>
+</div>
+
+<!-- 🔹 Banner -->
+<section class='banner'>
+  <div class='bg'></div>
+  <div class='inner'>
+    <h1>Welcome to the Central Province Teacher Transfer System </h1>
+    <p>Thank you for visiting the official educational portal of the Central Provincial Council, Sri Lanka.</p>
+    <div class='cta'><a class='btn white-outline' href='pages/contact.html'>Contact Us</a></div>
+  </div>
+</section>
+
+<!-- 🔹 Content -->
+<section class='container section grid2'>
+  <div class='card'>
+    <h2>Welcome</h2>
+    <p>We are committed to equitable, high-quality education across all districts. Our initiatives focus on teacher development, school improvement, and digital learning.</p>
+    <ul>
+      <li>Inclusive education for all learners</li>
+      <li>Teacher development &amp; training</li>
+      <li>Digital classrooms &amp; modernization</li>
+      <li>Community-school partnerships</li>
+    </ul>
+  </div>
+  <aside class='card'>
+    <h2>Quick Links</h2>
+    <ul>
+      <li><a href='pages/circulars.html#latest'>Latest Circulars</a></li>
+      <li><a href='pages/about.html'>About Us</a></li>
+      <li><a href='pages/teacher/index.html'>Teacher Portal</a></li>
+    </ul>
+  </aside>
+</section>
+
+<!-- 🔹 Footer -->
+<footer class="site-footer">
+  <div class="container footer-content">
+    <div class="quick-links">
+      <h3>Quick Links</h3>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="pages/about.html">About</a></li>
+        <li><a href="pages/circulars.html">Circulars</a></li>
+        <li><a href="pages/loging.html">Loging</a></li>
+      </ul>
+    </div>
+    <div class="copy">
+      © <span id="year"></span> Department of Education – Central Province
+    </div>
+  </div>
+</footer>
+<script>document.getElementById('year').textContent = new Date().getFullYear();</script>
+
+</body>
+</html>

@@ -1,0 +1,77 @@
+<!DOCTYPE html><html lang='en'><head><meta charset='UTF-8'/><meta name='viewport' content='width=device-width, initial-scale=1'/>
+<title>Department of Education – Central Province</title>
+<link rel='preconnect' href='https://fonts.googleapis.com'><link rel='preconnect' href='https://fonts.gstatic.com' crossorigin>
+<link href='https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap' rel='stylesheet'>
+<link rel='stylesheet' href='../assets/css/style.css?v=17'/></head><body><div class='topbar'><div class='container bar'>
+  <div>Central Province – Department of Education</div>
+  <div class='lang'><a href='../index.html' class='active'>English</a><a href='../si/index.html' class=''>සිංහල</a><a href='../ta/index.html' class=''>தமிழ்</a></div>
+</div></div>
+<div class='site-header'><div class='container bar'>
+  <a class='branding' href='../index.html'><img class='logo' src='https://upload.wikimedia.org/wikipedia/commons/thumb/1/1b/Emblem_of_Sri_Lanka.svg/120px-Emblem_of_Sri_Lanka.svg.png' alt='Logo'>
+    <div><div class='title'>Department of Education</div><div class='subtitle'>Central Province</div></div></a>
+  <nav class='nav'><ul>
+    <li><a href='../index.html'>Home</a></li>
+    <li><a href='../pages/about.html'>About</a></li>
+    <li><a href='#'>Departments</a></li>
+    <li><a href='../pages/circulars.html'>Circulars</a></li>
+    <li><a href='#'>News &amp; Events</a></li>
+    <li><a href='../pages/contact.html'>Contact</a></li>
+  </ul></nav>
+  <div class='actions'>
+    <div class='login-wrap'>
+      <button class='login-pill'>Login ▾</button>
+      <div class='login-dd'>
+        <a href='../pages/zonal-login.html'>Zonal Director Login</a>
+        <a href='../pages/principal-login.html'>Principal Login</a>
+        <a href='../pages/teacher-login.html'>Teacher Login</a>
+      </div>
+    </div>
+    <button class='burger' id='burger' aria-label='Menu'><span></span><span></span><span></span></button>
+  </div>
+</div>
+<div id='mobileNav' class='mobile'>
+  <a href='../index.html'>Home</a><a href='../pages/about.html'>About</a><a href='../pages/circulars.html'>Circulars</a><a href='#'>News &amp; Events</a><a href='../pages/contact.html'>Contact</a>
+  <div class='login-dd' style='display:block;position:static;border:none;box-shadow:none;padding:0;margin-top:10px'>
+    <a href='../pages/zonal-login.html'>Zonal Director Login</a><a href='../pages/principal-login.html'>Principal Login</a><a href='../pages/teacher-login.html'>Teacher Login</a>
+  </div>
+</div></div>
+<section class="auth-section">
+  <div class="auth-card">
+    <h1>Teacher Login</h1>
+    <form>
+      <label>Username</label>
+      <input type="text" class="input" placeholder="Enter username" required>
+      <label>Password</label>
+      <input type="password" class="input" placeholder="Enter password" required>
+      <button type="submit" class="btn primary block">Login</button>
+    </form>
+  </div>
+</section>
+<script src='../assets/js/app.js?v=17'></script><script>document.querySelector('.login-form')?.addEventListener('submit',()=>{ if('TEACHER'==='TEACHER') setTimeout(()=>location.href='teacher/index.html',500); });</script>
+<footer class="site-footer">
+  <div class="container footer-content">
+    <div class="quick-links">
+      <h3>Quick Links</h3>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="pages/about.html">About</a></li>
+        <li><a href="pages/circulars.html">Circulars</a></li>
+        <li><a href="pages/contact.html">Contact</a></li>
+      </ul>
+    </div>
+    <div class="copy">
+      © <span id="year"></span> Department of Education – Central Province
+    </div>
+  </div>
+</footer>
+<script>document.getElementById('year').textContent = new Date().getFullYear();</script>
+
+
+<script>
+document.querySelector('.auth-card form').addEventListener('submit', function(e){
+  e.preventDefault();
+  window.location.href = 'teacher/index.html';
+});
+</script>
+
+</body></html>

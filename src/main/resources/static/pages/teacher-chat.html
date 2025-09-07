@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>EduBot - Teacher Assistant</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin:0; padding:0; background:#f4f6f9; }
+
+    /* Floating Chat Button */
+    #chatToggle {
+      position: fixed;
+      bottom: 20px; right: 20px;
+      background: #0C3C3C;
+      color: #fff;
+      border: none;
+      border-radius: 50%;
+      width: 60px; height: 60px;
+      font-size: 28px;
+      cursor: pointer;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.3);
+      z-index: 999;
+    }
+
+    /* Chat Window */
+    #chatBox {
+      position: fixed;
+      bottom: 90px; right: 20px;
+      width: 320px; height: 420px;
+      background: #fff;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.25);
+      display: none;
+      flex-direction: column;
+      overflow: hidden;
+      z-index: 1000;
+    }
+
+    #chatHeader {
+      background: #0C3C3C;
+      color: #fff;
+      padding: 12px;
+      text-align: center;
+      font-weight: bold;
+    }
+
+    #chatMessages {
+      flex: 1;
+      padding: 10px;
+      overflow-y: auto;
+      background: #f9f9f9;
+    }
+
+    .msg {
+      margin: 6px 0; padding: 8px 12px;
+      border-radius: 10px; max-width: 80%;
+      word-wrap: break-word;
+    }
+    .user { background:#45D27A; color:#fff; margin-left:auto; }
+    .bot { background:#e0e0e0; color:#000; margin-right:auto; }
+
+    #chatInputArea {
+      display: flex;
+      border-top: 1px solid #ddd;
+    }
+    #chatInput {
+      flex:1; padding:10px; border:none;
+      outline:none;
+    }
+    #sendBtn {
+      background:#0C3C3C; color:#fff;
+      border:none; padding:10px 15px;
+      cursor:pointer;
+    }
+    #sendBtn:hover { background:#45D27A; }
+  </style>
+</head>
+<body>
+
+<!-- Floating button -->
+<button id="chatToggle">💬</button>
+
+<!-- Chat Window -->
+<div id="chatBox">
+  <div id="chatHeader">EduBot – Teacher Assistant</div>
+  <div id="chatMessages"></div>
+  <div id="chatInputArea">
+    <input type="text" id="chatInput" placeholder="Ask about transfers..." />
+    <button id="sendBtn">➤</button>
+  </div>
+</div>
+
+<script>
+  const chatToggle = document.getElementById("chatToggle");
+  const chatBox = document.getElementById("chatBox");
+  const chatMessages = document.getElementById("chatMessages");
+  const chatInput = document.getElementById("chatInput");
+  const sendBtn = document.getElementById("sendBtn");
+
+  // Toggle chat open/close
+  chatToggle.addEventListener("click", () => {
+    chatBox.style.display = chatBox.style.display === "flex" ? "none" : "flex";
+  });
+
+  // Send user message
+  function sendMessage() {
+    const text = chatInput.value.trim();
+    if (!text) return;
+
+    // Show user message
+    addMessage(text, "user");
+    chatInput.value = "";
+
+    // Call backend chatbot
+    fetch("/chat?question=" + encodeURIComponent(text))
+      .then(res => res.text())
+      .then(reply => addMessage(reply, "bot"))
+      .catch(() => addMessage("⚠️ Error contacting EduBot.", "bot"));
+  }
+
+  // Add message to chat
+  function addMessage(text, type) {
+    const div = document.createElement("div");
+    div.className = "msg " + type;
+    div.innerText = text;
+    chatMessages.appendChild(div);
+    chatMessages.scrollTop = chatMessages.scrollHeight;
+  }
+
+  // Send on button click
+  sendBtn.addEventListener("click", sendMessage);
+
+  // Send on Enter key
+  chatInput.addEventListener("keypress", e => {
+    if (e.key === "Enter") sendMessage();
+  });
+</script>
+
+</body>
+</html>

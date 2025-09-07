@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>principal/principal-approvals.html</title>
+  <link rel="stylesheet" href="../css/style.css">
+  <style>
+    body {
+      font-family: 'Segoe UI', Tahoma, sans-serif;
+      background-color: #f4f6f9;
+      margin: 0;
+    }
+    header, footer {
+      background-color: #0C3C3C;
+      color: #fff;
+      padding: 15px;
+      text-align: center;
+    }
+    main {
+      max-width: 1100px;
+      margin: 20px auto;
+      padding: 20px;
+    }
+    h2 {
+      text-align: center;
+      color: #0C3C3C;
+    }
+    .form-card {
+      background: #fff;
+      padding: 20px;
+      margin-bottom: 25px;
+      border-radius: 10px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 15px;
+    }
+    th, td {
+      border: 1px solid #ddd;
+      padding: 10px;
+      text-align: center;
+    }
+    th {
+      background-color: #0C3C3C;
+      color: #fff;
+    }
+    tr:nth-child(even) {
+      background: #f9f9f9;
+    }
+    button {
+      background-color: #0C3C3C;
+      color: #fff;
+      border: none;
+      padding: 6px 12px;
+      margin: 2px;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+    button:hover {
+      background-color: #45D27A;
+    }
+    input[type="file"], input[type="text"] {
+      margin: 4px 0;
+      padding: 5px;
+    }
+  </style>
+</head>
+<body>
+<header>
+  <h1>Principal Portal</h1>
+  <nav>
+    <ul>
+      <li><a href="/pages/principal/principal-portal.html">Home</a></li>
+       <li><a href="/pages/principal/principal-approvals.html">Approvals</a></li>
+       <li><a href="/pages/principal/principal-approvals.html">School Information</a></li>
+      
+    </ul>
+  </nav>
+</header>
+<main>
+  <h2>Principal Approvals</h2>
+
+  <!-- Pending Requests -->
+  <div class="form-card">
+    <h3>Pending Transfer Requests</h3>
+    <div id="pendingTable">Loading...</div>
+  </div>
+
+  <!-- Processed Requests -->
+  <div class="form-card">
+    <h3>Processed Requests</h3>
+    <div id="processedTable">Loading...</div>
+  </div>
+</main>
+
+<script>
+  // ✅ Load pending requests
+  fetch('/principal/pending-requests')
+    .then(res => res.json())
+    .then(data => {
+      if (data.length === 0) {
+        document.getElementById("pendingTable").innerHTML = "<p>No pending requests.</p>";
+        return;
+      }
+      let html = "<table><tr><th>Teacher</th><th>School</th><th>Subject</th><th>Form</th><th>Action</th></tr>";
+      data.forEach(r => {
+        html += `<tr>
+          <td>${r.teacherName}</td>
+          <td>${r.to_school}</td>
+          <td>${r.subject}</td>
+          <td><a href="${r.submitted_form}" target="_blank">Download</a></td>
+          <td>
+            <form action="/principal/approve-request" method="post" enctype="multipart/form-data" style="display:inline-block;">
+              <input type="hidden" name="requestId" value="${r.request_id}">
+              <input type="file" name="signedDoc" required>
+              <button type="submit">Approve</button>
+            </form>
+            <form action="/principal/reject-request" method="post" style="display:inline-block;">
+              <input type="hidden" name="requestId" value="${r.request_id}">
+              <input type="text" name="comment" placeholder="Reason" required>
+              <button type="submit">Reject</button>
+            </form>
+          </td>
+        </tr>`;
+      });
+      html += "</table>";
+      document.getElementById("pendingTable").innerHTML = html;
+    });
+
+  // ✅ Load processed requests
+  fetch('/principal/processed-requests')
+    .then(res => res.json())
+    .then(data => {
+      if (data.length === 0) {
+        document.getElementById("processedTable").innerHTML = "<p>No processed requests yet.</p>";
+        return;
+      }
+      let html = "<table><tr><th>Request ID</th><th>Status</th><th>Comment</th><th>Officer</th><th>Date</th><th>Signed Doc</th></tr>";
+      data.forEach(r => {
+        html += `<tr>
+          <td>${r.request_id}</td>
+          <td>${r.status}</td>
+          <td>${r.comment || "-"}</td>
+          <td>${r.officer}</td>
+          <td>${r.approval_date}</td>
+          <td>${r.signed_doc ? `<a href="${r.signed_doc}" target="_blank">Download</a>` : "-"}</td>
+        </tr>`;
+      });
+      html += "</table>";
+      document.getElementById("processedTable").innerHTML = html;
+    });
+</script>
+<footer>
+  <p>© 2025 Central Province Education Ministry | Quick Links</p>
+</footer>
+</body>
+</html>

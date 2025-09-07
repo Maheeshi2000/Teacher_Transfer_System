@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Teacher Portal</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: #f4f6f9;
+      margin: 0;
+      padding: 0;
+      color: #333;
+    }
+    header {
+      background: #0C3C3C;
+      color: #fff;
+      text-align: center;
+      padding: 20px 0;
+    }
+    header h1 {
+      margin: 0;
+      font-size: 28px;
+      font-weight: 700;
+    }
+    main {
+      max-width: 1100px;
+      margin: 40px auto;
+      padding: 0 20px;
+      text-align: center;
+    }
+    h2 {
+      margin-bottom: 10px;
+      color: #0C3C3C;
+      font-size: 24px;
+    }
+    p.intro {
+      margin-bottom: 40px;
+      font-size: 16px;
+      color: #555;
+    }
+    .portal-cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 25px;
+    }
+    .card {
+      background: #fff;
+      border-radius: 12px;
+      padding: 20px;
+      box-shadow: 0px 4px 8px rgba(0,0,0,0.1);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0px 6px 14px rgba(0,0,0,0.15);
+    }
+    .card img {
+      width: 90px;
+      height: 90px;
+      object-fit: contain;
+      margin-bottom: 15px;
+    }
+    .card h3 {
+      margin: 10px 0;
+      font-size: 20px;
+      color: #0C3C3C;
+    }
+    .card p {
+      font-size: 14px;
+      color: #666;
+      min-height: 50px;
+    }
+    .btn {
+      display: inline-block;
+      margin-top: 15px;
+      padding: 10px 20px;
+      background: #0C3C3C;
+      color: #fff;
+      border-radius: 6px;
+      text-decoration: none;
+      font-weight: 600;
+      transition: background 0.3s ease;
+    }
+    .btn:hover {
+      background: #45D27A;
+    }
+    footer {
+      background: #0C3C3C;
+      color: #fff;
+      text-align: center;
+      padding: 15px;
+      margin-top: 40px;
+    }
+  </style>
+</head>
+<body>
+<header>
+  <h1>Teacher Portal</h1>
+</header>
+
+<main>
+  <h2>Welcome to Teacher Portal</h2>
+  <p class="intro">
+    This portal is designed to support teachers with essential online services.  
+    You can easily view circulars, request transfers, track your request status,  
+    and securely log out of the system.
+  </p>
+
+  <section class="portal-cards">
+    <!-- View Circulars -->
+    <div class="card">
+      <img src="https://cdn-icons-png.flaticon.com/512/3135/3135715.png" alt="Circulars">
+      <h3>View Circulars</h3>
+      <p>Access the latest education ministry circulars and announcements directly online.</p>
+      <a href="../circulars.html" class="btn">Open</a>
+    </div>
+
+    <!-- Request Transfer -->
+    <div class="card">
+      <img src="https://cdn-icons-png.flaticon.com/512/1048/1048949.png" alt="Request Transfer">
+      <h3>Request Transfer</h3>
+      <p>Submit a transfer request to move between schools or districts seamlessly.</p>
+      <a href="teacher-request-transfer.html" class="btn">Go</a>
+    </div>
+
+    <!-- Check Status -->
+    <div class="card">
+      <img src="https://cdn-icons-png.flaticon.com/512/2910/2910768.png" alt="Check Status">
+      <h3>Check Status</h3>
+      <p>Track the progress of your transfer request and view approval history.</p>
+      <a href="teacher-status.html" class="btn">View</a>
+    </div>
+
+    <!-- Logout -->
+    <div class="card">
+      <img src="https://cdn-icons-png.flaticon.com/512/1828/1828490.png" alt="Logout">
+      <h3>Logout</h3>
+      <p>Securely log out of your account to protect your data and privacy.</p>
+     <form action="/logout" method="post" style="display:inline">
+  <button type="submit" class="btn danger">Logout</button>
+</form>
+
+    </div>
+  </section>
+</main>
+
+<footer>
+  <p>© 2025 Central Province Education Ministry | Teacher Portal</p>
+</footer>
+</body>
+</html>

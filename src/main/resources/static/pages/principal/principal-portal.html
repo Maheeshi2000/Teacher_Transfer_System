@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Principal Portal</title>
+  <link rel="stylesheet" href="../css/style.css">
+  <style>
+    body { font-family: Arial, sans-serif; background:#f4f6f9; margin:0; }
+    header, footer { background:#0C3C3C; color:#fff; text-align:center; padding:15px; }
+    main { max-width:1200px; margin:20px auto; padding:20px; }
+    h2 { text-align:center; color:#0C3C3C; margin-bottom:30px; }
+
+    .portal-cards {
+      display:grid;
+      grid-template-columns: repeat(auto-fit,minmax(280px,1fr));
+      gap:20px;
+    }
+    .card {
+      background:#fff;
+      border-radius:12px;
+      box-shadow:0 4px 10px rgba(0,0,0,0.1);
+      text-align:center;
+      padding:20px;
+      transition: transform 0.3s ease;
+    }
+    .card:hover { transform: translateY(-6px); }
+    .card img {
+      max-width:100%;
+      height:160px;
+      border-radius:10px;
+      object-fit:cover;
+    }
+    .card h3 { margin:15px 0 10px; color:#0C3C3C; }
+    .card p { font-size:14px; color:#555; margin-bottom:15px; }
+    .btn {
+      display:inline-block;
+      padding:10px 16px;
+      background:#0C3C3C;
+      color:#fff;
+      border-radius:6px;
+      text-decoration:none;
+      transition:background 0.3s;
+    }
+    .btn:hover { background:#45D27A; }
+  </style>
+</head>
+<body>
+<header>
+  <h1>Principle Portal</h1>
+  
+</header>
+
+<main>
+  <h2>Welcome to Principal Portal</h2>
+  <section class="portal-cards">
+
+    <!-- Add Vacancy -->
+    <div class="card">
+      <img src="https://img.freepik.com/free-vector/job-vacancy-concept-illustration_114360-4568.jpg" alt="Add Vacancy">
+      <h3>Add Vacancy</h3>
+      <p>Easily add new teacher vacancies in your school so they can be visible to teachers across districts.</p>
+      <a href="principal-add-vacancy.html" class="btn">Add</a>
+    </div>
+
+    <!-- Approve Transfers -->
+    <div class="card">
+      <img src="https://img.freepik.com/free-vector/business-contract-signing-illustration_74855-5556.jpg" alt="Approve Transfers">
+      <h3>Approve Transfer Requests</h3>
+      <p>Review, approve or reject teacher transfer requests submitted for your school with comments and signatures.</p>
+      <a href="principal-approvals.html" class="btn">Review</a>
+    </div>
+
+    <!-- View School Details -->
+   <div class="card">
+  <img src="https://cdn-icons-png.flaticon.com/512/2942/2942809.png" alt="View School">
+  <h3>View School Details</h3>
+  <p>Check your school’s details, teacher count, and student records in one place.</p>
+  <a href="principal-school-view.html" class="btn">View</a>
+</div>
+
+    <!-- Logout -->
+    <div class="card">
+      <img src="https://img.freepik.com/free-vector/logout-concept-illustration_114360-7397.jpg" alt="Logout">
+      <h3>Logout</h3>
+      <p>Securely log out from your session to protect your account information.</p>
+      <form action="/logout" method="post" style="display:inline">
+  <button type="submit" class="btn danger">Logout</button>
+</form>
+    </div>
+
+  </section>
+</main>
+
+<footer>
+  <p>© 2025 Central Province Education Ministry | Quick Links</p>
+</footer>
+</body>
+</html>

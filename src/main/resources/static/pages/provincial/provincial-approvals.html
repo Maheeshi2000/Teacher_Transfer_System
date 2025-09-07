@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Provincial Approvals</title>
+  <link rel="stylesheet" href="../css/style.css">
+  <style>
+    body { font-family: Arial, sans-serif; background:#f4f6f9; margin:0; }
+    header { background:#0C3C3C; color:#fff; padding:15px; }
+    header h1 { margin:0; }
+    nav ul { list-style:none; display:flex; justify-content:center; margin:10px 0 0; padding:0; }
+    nav li { margin:0 15px; }
+    nav a { color:#fff; text-decoration:none; font-weight:bold; }
+    main { max-width:1100px; margin:20px auto; padding:20px; }
+    h2 { text-align:center; color:#0C3C3C; }
+    .form-card {
+      background:#fff; padding:20px; border-radius:10px;
+      box-shadow:0 4px 10px rgba(0,0,0,0.1); margin-bottom:25px;
+    }
+    table { width:100%; border-collapse:collapse; margin-top:15px; }
+    th,td { border:1px solid #ddd; padding:10px; text-align:center; }
+    th { background:#0C3C3C; color:#fff; }
+    tr:nth-child(even) { background:#f9f9f9; }
+    button {
+      background:#0C3C3C; color:#fff; border:none; padding:6px 12px;
+      border-radius:6px; cursor:pointer; margin:2px;
+    }
+    button:hover { background:#45D27A; }
+    input[type="text"] { padding:5px; margin-right:5px; border-radius:5px; border:1px solid #ccc; }
+    footer { background:#0C3C3C; color:#fff; text-align:center; padding:10px; margin-top:30px; }
+  </style>
+</head>
+<body>
+<header>
+  <h1>Central Province Education Portal</h1>
+  <nav>
+    <ul>
+      <li><a href="/pages/provincial/provincial-portal.html">Home</a></li>
+      <li><a href="/pages/provincial/provincial-approvals.html">Approval</a></li>
+      <li><a href="/pages/provincial/provincial-schools-view.html">Transfer Details</a></li>
+      <li><a href="/pages/provincial/provincial-zonal-reports.html">School Details</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main>
+  <h2>Provincial Approvals</h2>
+
+  <!-- Pending Requests -->
+  <div class="form-card">
+    <h3>Pending Transfer Requests</h3>
+    <div id="pendingTable">Loading...</div>
+  </div>
+
+  <!-- Processed Requests -->
+  <div class="form-card">
+    <h3>Processed Requests</h3>
+    <div id="processedTable">Loading...</div>
+  </div>
+</main>
+
+<footer>
+  <p>© 2025 Central Province Education Ministry | All Rights Reserved</p>
+</footer>
+
+<script>
+  // ✅ Load pending requests
+  fetch('/provincial/pending-requests')
+    .then(res => res.json())
+    .then(data => {
+      if (data.length === 0) {
+        document.getElementById("pendingTable").innerHTML = "<p>No pending requests.</p>";
+        return;
+      }
+      let html = "<table><tr><th>Teacher</th><th>From School</th><th>To School</th><th>Subject</th><th>Action</th></tr>";
+      data.forEach(r => {
+        html += `<tr>
+          <td>${r.teacherName}</td>
+          <td>${r.from_school} (${r.from_district})</td>
+          <td>${r.to_school} (${r.to_district})</td>
+          <td>${r.subject}</td>
+          <td>
+            <form action="/provincial/approve-request" method="post" style="display:inline-block;">
+              <input type="hidden" name="requestId" value="${r.request_id}">
+              <button type="submit">Approve</button>
+            </form>
+            <form action="/provincial/reject-request" method="post" style="display:inline-block;">
+              <input type="hidden" name="requestId" value="${r.request_id}">
+              <input type="text" name="comment" placeholder="Reason" required>
+              <button type="submit">Reject</button>
+            </form>
+          </td>
+        </tr>`;
+      });
+      html += "</table>";
+      document.getElementById("pendingTable").innerHTML = html;
+    });
+
+  // ✅ Load processed requests
+  fetch('/provincial/processed-requests')
+    .then(res => res.json())
+    .then(data => {
+      if (data.length === 0) {
+        document.getElementById("processedTable").innerHTML = "<p>No processed requests yet.</p>";
+        return;
+      }
+      let html = "<table><tr><th>Request ID</th><th>Status</th><th>Comment</th><th>Officer</th><th>Date</th></tr>";
+      data.forEach(r => {
+        html += `<tr>
+          <td>${r.request_id}</td>
+          <td>${r.status}</td>
+          <td>${r.comment || "-"}</td>
+          <td>${r.officer}</td>
+          <td>${r.approval_date}</td>
+        </tr>`;
+      });
+      html += "</table>";
+      document.getElementById("processedTable").innerHTML = html;
+    });
+</script>
+</body>
+</html>

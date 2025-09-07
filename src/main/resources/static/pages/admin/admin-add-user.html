@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>admin/admin-add-user.html</title>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<style>
+  body{margin:0;background:#f4f6f9;font-family:system-ui,-apple-system,Segoe UI,Arial}
+  header,footer{background:#0C3C3C;color:#fff;text-align:center;padding:16px}
+  main{max-width:640px;margin:22px auto;padding:0 16px}
+  .card{background:#fff;border-radius:12px;box-shadow:0 8px 18px rgba(0,0,0,.08);padding:18px}
+  label{display:block;margin:8px 0 4px;font-weight:600;color:#0C3C3C}
+  input,select{width:100%;padding:10px;border:1px solid #cfd8dc;border-radius:10px}
+  .actions{margin-top:14px;display:flex;gap:10px}
+  .btn{background:#0C3C3C;color:#fff;border:none;border-radius:10px;padding:10px 14px;cursor:pointer;font-weight:600}
+  .btn:hover{background:#45D27A}
+  .link{display:inline-block;margin-top:10px;text-decoration:none}
+</style>
+<script>
+  fetch('/admin/guard').then(r=>r.text()).then(t=>{
+    if(t.trim()!=='OK'){ location.href='/pages/loging.html?error=true'; }
+  });
+</script>
+</head>
+<body>
+<header><h1>Add User</h1></header>
+<main>
+  <div class="card">
+    <form action="/admin/add-user" method="post" autocomplete="off">
+      <label>Username</label>
+      <input name="username" required>
+
+      <label>Password</label>
+      <input type="password" name="password" required>
+
+      <label>Role</label>
+      <select name="role" required>
+        <option value="">-- Select Role --</option>
+        <option value="teacher">Teacher</option>
+        <option value="principal">Principal</option>
+        <option value="zonal">Zonal Director</option>
+        <option value="provincial">Provincial Director</option>
+        <option value="secretary">Secretary</option>
+        <option value="admin">Admin</option>
+      </select>
+
+      <div class="actions">
+        <button class="btn" type="submit">Create</button>
+        <a class="link" href="admin-portal.html">← Back</a>
+      </div>
+    </form>
+  </div>
+</main>
+<footer>© 2025 Central Province Education – Admin</footer>
+</body>
+</html>

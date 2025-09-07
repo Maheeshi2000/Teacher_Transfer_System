@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Teacher Request Transfer</title>
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel='preconnect' href='https://fonts.googleapis.com'>
+  <link rel='preconnect' href='https://fonts.gstatic.com' crossorigin>
+  <link href='https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap' rel='stylesheet'>
+  <link rel='stylesheet' href='/assets/css/style.css?v=17'/>
+  <style>
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background-color: #f4f6f9;
+      margin: 0;
+      padding: 0;
+    }
+    header, footer {
+      background-color: #0C3C3C;
+      color: white;
+      text-align: center;
+      padding: 15px;
+    }
+    main {
+      padding: 20px;
+      max-width: 1000px;
+      margin: auto;
+    }
+    h2 {
+      color: #0C3C3C;
+      margin-bottom: 20px;
+      text-align: center;
+    }
+    .form-card {
+      background: #fff;
+      padding: 25px 30px;
+      border-radius: 10px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+      margin-bottom: 25px;
+    }
+    .form-group {
+      margin-bottom: 15px;
+      text-align: left;
+    }
+    .form-group label {
+      font-weight: bold;
+      display: block;
+      margin-bottom: 6px;
+    }
+    .form-group input, .form-group select, .form-group textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+      font-size: 14px;
+    }
+    button {
+      background-color: #0C3C3C;
+      color: white;
+      padding: 10px 16px;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 15px;
+      transition: 0.3s;
+    }
+    button:hover {
+      background-color: #45D27A;
+    }
+  </style>
+</head>
+<body>
+<header>
+      <h1>Teacher Portal</h1>
+</header>
+<div class='site-header'>
+  <div class='container bar'>
+    <a class='branding' href='/index.html'>
+      <img class='logo' src='https://upload.wikimedia.org/wikipedia/commons/thumb/1/1b/Emblem_of_Sri_Lanka.svg/120px-Emblem_of_Sri_Lanka.svg.png' alt='Logo'>
+      <div>
+        <div class='title'>Teacher Transfer</div>
+        <div class='subtitle'>Central Province</div>
+      </div>
+    </a>
+
+    <!-- ✅ Fixed Navigation -->
+    <nav class='nav'>
+      <ul>
+        <li><a href='/pages/teacher/teacher-portal.html'>Home</a></li>
+        <li><a href='/pages/teacher/teacher-request-transfer.html'>Transfer Reuest</a></li>
+        <li><a href='/pages/teacher/teacher-status.html'>Status</a></li>
+       
+      </ul>
+    </nav>
+  </div>
+
+  <!-- ✅ Mobile Nav (matches main nav) -->
+  <div id='mobileNav' class='mobile'>
+   <li><a href='/pages/teacher/teacher-portal.html'>Home</a></li>
+        <li><a href='/pages/teacher/teacher-request-transfer.html'>Transfer Reuest</a></li>
+        <li><a href='/pages/teacher/teacher-status.html'>Status</a></li>
+  </div>
+</div>
+<main>
+  <h2>Teacher Request Transfer</h2>
+
+  <!-- Vacancy Search -->
+  <div class="form-card">
+    <h3>Search Vacancies by District</h3>
+    <form method="get" action="/search-vacancies" onsubmit="return loadVacancies(event)">
+      <div class="form-group">
+        <label for="district">Select District:</label>
+        <select id="district" name="district" required>
+          <option value="">-- Select District --</option>
+          <option value="Kandy">Kandy</option>
+          <option value="Matale">Matale</option>
+          <option value="Nuwara Eliya">Nuwara Eliya</option>
+        </select>
+      </div>
+      <button type="submit">Search</button>
+    </form>
+  </div>
+
+  <!-- Vacancies -->
+  <div id="vacancyTable" class="form-card" style="display:none;">
+    <h3>Available Vacancies</h3>
+    <div id="vacancyResults"></div>
+  </div>
+
+  <!-- Transfer Request Form -->
+  <div class="form-card" id="transferForm" style="display:none;">
+    <h3>Request Transfer</h3>
+    <form action="/request-transfer" method="post" enctype="multipart/form-data">
+      <div class="form-group">
+        <label for="teacherName">Teacher Name</label>
+        <input type="text" id="teacherName" name="teacherName" readonly>
+      </div>
+
+      <div class="form-group">
+        <label for="fromSchool">From School</label>
+        <input type="text" id="fromSchool" name="fromSchool" required>
+      </div>
+
+      <div class="form-group">
+        <label for="fromDistrict">From District</label>
+        <select id="fromDistrict" name="fromDistrict" required>
+          <option value="">-- Select District --</option>
+          <option value="Kandy">Kandy</option>
+          <option value="Matale">Matale</option>
+          <option value="Nuwara Eliya">Nuwara Eliya</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label for="toSchool">To School</label>
+        <input type="text" id="toSchool" name="toSchool" readonly>
+      </div>
+
+      <div class="form-group">
+        <label for="principalName">Principal Name</label>
+        <input type="text" id="principalName" name="principalName" readonly>
+      </div>
+
+      <div class="form-group">
+        <label for="districtName">To District</label>
+        <input type="text" id="districtName" name="district" readonly>
+      </div>
+
+      <div class="form-group">
+        <label for="subject">Subject</label>
+        <input type="text" id="subject" name="subject" readonly>
+      </div>
+
+      <div class="form-group">
+        <label for="appointmentDate">Appointment Date</label>
+        <input type="date" id="appointmentDate" name="appointmentDate" required>
+      </div>
+
+      <div class="form-group">
+        <label for="comment">Reason / Comment</label>
+        <textarea id="comment" name="comment" rows="3" required></textarea>
+      </div>
+
+      <div class="form-group">
+        <label for="transferDoc">Transfer Document</label>
+        <input type="file" id="transferDoc" name="transferDoc" required>
+      </div>
+
+      <div class="form-group">
+        <label for="supportingDoc">Supporting Document</label>
+        <input type="file" id="supportingDoc" name="supportingDoc" required>
+      </div>
+
+      <button type="submit">Submit Transfer Request</button>
+    </form>
+  </div>
+</main>
+
+<footer>
+  <p>© 2025 Central Province Education Ministry</p>
+</footer>
+
+<script>
+  function loadVacancies(event) {
+    event.preventDefault();
+    const district = document.getElementById("district").value;
+
+    fetch('/search-vacancies?district=' + district)
+      .then(response => response.text())
+      .then(data => {
+        document.getElementById("vacancyResults").innerHTML = data;
+        document.getElementById("vacancyTable").style.display = "block";
+      })
+      .catch(error => alert("Error loading vacancies"));
+    return false;
+  }
+
+  function selectVacancy(school, principal, district, subject, teacher) {
+    document.getElementById("teacherName").value = teacher;
+    document.getElementById("toSchool").value = school;
+    document.getElementById("principalName").value = principal;
+    document.getElementById("districtName").value = district;
+    document.getElementById("subject").value = subject;
+    document.getElementById("transferForm").style.display = "block";
+    window.scrollTo(0, document.body.scrollHeight);
+  }
+</script>
+</body>
+</html>

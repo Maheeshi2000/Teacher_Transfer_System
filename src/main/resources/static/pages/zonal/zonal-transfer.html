@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Zonal Director – Manage Transfers</title>
+  <link rel="stylesheet" href="../css/style.css">
+  <style>
+    body { font-family: Arial, sans-serif; background: #f4f6f9; margin:0; }
+    header { background:#0C3C3C; color:#fff; padding:15px; text-align:center; }
+    nav ul { list-style:none; padding:0; display:flex; justify-content:center; margin:10px 0 0; }
+    nav li { margin:0 15px; }
+    nav a { color:#fff; text-decoration:none; font-weight:bold; }
+    main { max-width:1200px; margin:20px auto; padding:20px; }
+    h2 { text-align:center; color:#0C3C3C; }
+    .filters { margin-bottom:20px; text-align:center; }
+    .filters select, .filters input { padding:8px; margin:5px; border-radius:6px; border:1px solid #ccc; }
+    table { width:100%; border-collapse:collapse; margin-top:15px; }
+    th, td { border:1px solid #ddd; padding:12px; text-align:center; }
+    th { background:#0C3C3C; color:#fff; }
+    tr:nth-child(even) { background:#f9f9f9; }
+    button { background:#0C3C3C; color:#fff; border:none; padding:8px 14px; margin:3px;
+             border-radius:6px; cursor:pointer; transition:0.3s; }
+    button:hover { background:#45D27A; }
+    .comment-box { width:90%; padding:5px; border-radius:6px; border:1px solid #ccc; }
+    .status-badge { padding:4px 8px; border-radius:5px; font-size:0.9em; }
+    .approved { background:#55efc4; color:#000; }
+    .rejected { background:#ff7675; color:#fff; }
+    .returned { background:#ffeaa7; color:#333; }
+    .pending { background:#dfe6e9; color:#333; }
+  </style>
+</head>
+<body>
+<header>
+  <h1>Zonal Director Portal </h1>
+  <nav>
+    <ul>
+      
+     <li><a href="/pages/zonal/zonal-portal.html">Home</a></li>
+      <li><a href="/pages/zonal/zonal-approvals.html">Approval</a></li>
+      <li><a href="/pages/zonal/zonal-transfer.html">Transfer Details</a></li>
+      <li><a href="/pages/zonal/zonal-schools-view.html">School Details</a></li>
+    </ul>
+  </nav>
+</header>
+<main>
+  <h2>Manage Transfers</h2>
+
+  <!-- 🔹 Filters -->
+  <div class="filters">
+    <label>Status: 
+      <select id="statusFilter">
+        <option value="ALL">All</option>
+        <option value="PENDING">Pending</option>
+        <option value="APPROVED">Approved</option>
+        <option value="REJECTED">Rejected</option>
+        <option value="RETURNED">Returned</option>
+      </select>
+    </label>
+    <input type="text" id="searchBox" placeholder="Search by teacher/school/subject...">
+    <button onclick="loadTransfers()">Search</button>
+  </div>
+
+  <!-- 🔹 Transfers Table -->
+  <div id="transferTable">Loading transfers...</div>
+</main>
+
+<script>
+function loadTransfers() {
+  const status = document.getElementById("statusFilter").value;
+  const search = document.getElementById("searchBox").value;
+
+  fetch(`/zonal/manage-requests?status=${status}&search=${search}`)
+    .then(res => res.json())
+    .then(data => {
+      if (data.length === 0) {
+        document.getElementById("transferTable").innerHTML = "<p>No records found.</p>";
+        return;
+      }
+      let html = "<table><tr><th>Teacher</th><th>From School</th><th>To School</th><th>Subject</th><th>Status</th><th>Action</th></tr>";
+      data.forEach(r => {
+        let badge = `<span class="status-badge ${r.status.toLowerCase()}">${r.status}</span>`;
+        html += `<tr>
+          <td>${r.teacherName}</td>
+          <td>${r.from_school} (${r.from_district})</td>
+          <td>${r.to_school} (${r.to_district})</td>
+          <td>${r.subject}</td>
+          <td>${badge}</td>
+          <td>`;
+        if (r.status === "PENDING") {
+          html += `
+            <form action="/zonal/update-request" method="post" style="display:inline-block;">
+              <input type="hidden" name="requestId" value="${r.request_id}">
+              <input type="hidden" name="action" value="APPROVE">
+              <button type="submit">Approve</button>
+            </form>
+            <form action="/zonal/update-request" method="post" style="display:inline-block;">
+              <input type="hidden" name="requestId" value="${r.request_id}">
+              <input type="hidden" name="action" value="REJECT">
+              <input type="text" class="comment-box" name="comment" placeholder="Reason" required>
+              <button type="submit">Reject</button>
+            </form>
+            <form action="/zonal/update-request" method="post" style="display:inline-block;">
+              <input type="hidden" name="requestId" value="${r.request_id}">
+              <input type="hidden" name="action" value="RETURN">
+              <input type="text" class="comment-box" name="comment" placeholder="Return reason" required>
+              <button type="submit">Return</button>
+            </form>`;
+        } else {
+          html += "No actions";
+        }
+        html += `</td></tr>`;
+      });
+      html += "</table>";
+      document.getElementById("transferTable").innerHTML = html;
+    })
+    .catch(err => {
+      console.error(err);
+      document.getElementById("transferTable").innerHTML = "<p>Error loading data.</p>";
+    });
+}
+
+// Initial load
+loadTransfers();
+</script>
+</body>
+</html>

@@ -1,0 +1,219 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Ministry Circulars</title>
+  <link rel="stylesheet" href="../assets/style.css">
+  <link rel='preconnect' href='https://fonts.googleapis.com'><link rel='preconnect' href='https://fonts.gstatic.com' crossorigin>
+<link href='https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap' rel='stylesheet'>
+<link rel='stylesheet' href='../assets/css/style.css?v=17'/>
+  <style>
+    .circulars-container {
+      display: grid;
+      grid-template-columns: 300px 1fr;
+      gap: 20px;
+      margin: 40px auto;
+      max-width: 1200px;
+    }
+    .filter-card {
+      background: #173F7A;
+      color: #fff;
+      border-radius: 8px;
+      padding: 20px;
+    }
+    .filter-card input, .filter-card select {
+      width: 100%;
+      padding: 8px;
+      margin: 8px 0;
+      border-radius: 6px;
+      border: none;
+    }
+    .filter-card button {
+      background: #E94E32;
+      color: #fff;
+      padding: 10px 16px;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+    .circulars-list {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .circular-card {
+      border: 1px solid #ddd;
+      border-radius: 8px;
+      padding: 16px;
+      background: #fff;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .circular-card h3 { margin: 0; }
+    .circular-meta { font-size: 14px; color: #333; }
+    .lang-btns a {
+      display: inline-block;
+      margin-left: 6px;
+      padding: 4px 8px;
+      border-radius: 6px;
+      background: #eee;
+      text-decoration: none;
+      color: #000;
+    }
+    .lang-btns a:hover { background: #ccc; }
+  </style>
+</head>
+<body>
+  
+
+<header>
+<div class='topbar'><div class='container bar'>
+  <div>Central Province – Department of Education</div>
+  <div class='lang'><a href='../index.html' class='active'>English</a><a href='../si/index.html' class=''>සිංහල</a><a href='../ta/index.html' class=''>தமிழ்</a></div>
+</div></div>
+    <div class='site-header'><div class='container bar'>
+  <a class='branding' href='../index.html'><img class='logo' src='https://upload.wikimedia.org/wikipedia/commons/thumb/1/1b/Emblem_of_Sri_Lanka.svg/120px-Emblem_of_Sri_Lanka.svg.png' alt='Logo'>
+    <div><div class='title'>Department of Education</div><div class='subtitle'>Central Province</div></div></a>
+  <nav class='nav'><ul>
+     <li><a href='/index.html'>Home</a></li>
+        <li><a href='/pages/about.html'>About Us</a></li>
+        <li><a href='/pages/circulars.html'>Circulars</a></li>
+        <li><a href='/pages/contact.html'>Contact Us</a></li>
+        <li><a href='/pages/loging.html'>Login</a></li>
+  </ul></nav>
+  
+</div>
+<div id='mobileNav' class='mobile'>
+  <a href='../index.html'>Home</a><a href='../pages/about.html'>About</a><a href='../pages/circulars.html'>Circulars</a><a href='#'>News &amp; Events</a><a href='../pages/contact.html'>Contact</a>
+  <div class='login-dd' style='display:block;position:static;border:none;box-shadow:none;padding:0;margin-top:10px'>
+    <a href='../pages/zonal-login.html'>Zonal Director Login</a><a href='../pages/principal-login.html'>Principal Login</a><a href='../pages/teacher-login.html'>Teacher Login</a>
+  </div>
+</div></div>
+</header>
+
+
+
+  <section class="circulars-container">
+    <div class="filter-card">
+      <h2>Search Circulars</h2>
+      <input type="text" id="searchKeyword" placeholder="Search keyword">
+      <label>Filter by circular number</label>
+      <select id="filterNumber">
+        <option value="">Select number</option>
+        <option value="22/2025">22/2025</option>
+        <option value="23/2025">23/2025</option>
+      </select>
+      <label>Filter by issued date</label>
+      <input type="date" id="filterDate">
+      <button id="clearFilter">Clear Filter</button>
+    </div>
+    <div class="circulars-list" id="circularsList">
+      <div class="circular-card" data-number="09/2025" data-date="2025-09-01" data-title="Circular 09/2025">
+        <div>
+          <h3>Circular 09/2025</h3>
+          <div class="circular-meta">Issued Date: 2025-09-01 | Circular Number: 09/2025</div>
+        </div>
+        <div class="lang-btns">
+    <a href="../assets/circulars/09_2025_si.pdf" target="_blank">සිංහල</a></div></div>
+      <div class="circular-card" data-number="23/2025" data-date="2025-07-07" data-title="Circular 23/2025">
+        <div>
+          <h3>Circular 23/2025</h3>
+          <div class="circular-meta">Issued Date: 2025-07-07 | Circular Number: 23/2025</div>
+        </div>
+        <div class="lang-btns">
+    <a href="../assets/circulars/23-2025-Si.pdf" target="_blank">සිංහල</a><a href="../assets/circulars/23-2025-Ta.pdf" target="_blank">தமிழ்</a></div></div>
+      <div class="circular-card" data-number="06/2025" data-date="2025-06-20" data-title="Ministry of Education, Higher Education & Vocational Education Circular No: 06/2025">
+        <div>
+          <h3>Ministry of Education, Higher Education & Vocational Education Circular No: 06/2025</h3>
+          <div class="circular-meta">Issued Date: 2025-06-20 | Circular Number: 06/2025</div>
+        </div>
+        <div class="lang-btns">
+    <a href="../assets/circulars/06-2025-En.pdf" target="_blank">English</a></div></div>
+      <div class="circular-card" data-number="22/2025" data-date="2025-06-15" data-title="Circular 22/2025">
+        <div>
+          <h3>Circular 22/2025</h3>
+          <div class="circular-meta">Issued Date: 2025-06-15 | Circular Number: 22/2025</div>
+        </div>
+        <div class="lang-btns">
+    <a href="../assets/circulars/22-2025-Si.pdf" target="_blank">සිංහල</a></div></div></div>
+        </div>
+        <div class="lang-btns">
+          <a href="../assets/circulars/22-2025-Si.pdf" target="_blank">සිංහල</a>
+        </div>
+      </div>
+      <div class="circular-card" data-number="23/2025" data-date="2025-07-07" data-title="Payment of bills for water supply in Government schools">
+        <div>
+          <h3>Payment of bills for water supply in Government schools</h3>
+          <div class="circular-meta">Issued Date: 07 July 2025 | Circular Number: 23/2025</div>
+        </div>
+        <div class="lang-btns">
+          <a href="../assets/circulars/23-2025-Si.pdf" target="_blank">සිංහල</a>
+          <a href="../assets/circulars/23-2025-Ta.pdf" target="_blank">தமிழ்</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    const searchInput = document.getElementById('searchKeyword');
+    const numberFilter = document.getElementById('filterNumber');
+    const dateFilter = document.getElementById('filterDate');
+    const clearBtn = document.getElementById('clearFilter');
+    const cards = document.querySelectorAll('.circular-card');
+
+    function filterCirculars() {
+      const keyword = searchInput.value.toLowerCase();
+      const number = numberFilter.value;
+      const date = dateFilter.value;
+
+      cards.forEach(card => {
+        const title = card.dataset.title.toLowerCase();
+        const cnum = card.dataset.number;
+        const cdate = card.dataset.date;
+        let visible = true;
+
+        if (keyword && !title.includes(keyword)) visible = false;
+        if (number && cnum !== number) visible = false;
+        if (date && cdate !== date) visible = false;
+
+        card.style.display = visible ? 'flex' : 'none';
+      });
+    }
+
+    searchInput.addEventListener('input', filterCirculars);
+    numberFilter.addEventListener('change', filterCirculars);
+    dateFilter.addEventListener('change', filterCirculars);
+    clearBtn.addEventListener('click', () => {
+      searchInput.value = '';
+      numberFilter.value = '';
+      dateFilter.value = '';
+      filterCirculars();
+    });
+  </script>
+
+  
+
+<footer class="site-footer">
+  <div class="container footer-content">
+    <div class="quick-links">
+      <h3>Quick Links</h3>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="pages/about.html">About</a></li>
+        <li><a href="pages/circulars.html">Circulars</a></li>
+        <li><a href="pages/contact.html">Contact</a></li>
+      </ul>
+    </div>
+    <div class="copy">
+      © <span id="year"></span> Department of Education – Central Province
+    </div>
+  </div>
+</footer>
+
+<script>document.getElementById('year').textContent = new Date().getFullYear();</script>
+
+  <script>document.getElementById('year').textContent = new Date().getFullYear();</script>
+</body>
+</html>

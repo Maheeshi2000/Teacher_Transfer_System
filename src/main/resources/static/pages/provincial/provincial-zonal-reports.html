@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Provincial Zonal Reports</title>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <link rel="stylesheet" href="../css/style.css">
+  <style>
+    body { font-family: Arial, sans-serif; background: #f4f6f9; margin: 0; }
+    header { background: #0C3C3C; color: #fff; padding: 15px; text-align: center; }
+    h2 { color: #0C3C3C; text-align: center; margin-top: 20px; }
+    .card {
+      background: #fff; padding: 20px; margin: 20px auto;
+      border-radius: 10px; box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+      max-width: 1100px;
+    }
+    table { width: 100%; border-collapse: collapse; margin-top: 15px; }
+    th, td { border: 1px solid #ddd; padding: 12px; text-align: center; }
+    th { background: #0C3C3C; color: #fff; }
+    .charts { display: flex; flex-wrap: wrap; justify-content: space-around; margin-top: 20px; }
+    canvas { max-width: 500px; margin: 20px; }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>Central Province Education Portal – Provincial Reports</h1>
+  <nav>
+    <ul>
+      <li><a href="/pages/provincial/provincial-portal.html">Home</a></li>
+      <li><a href="/pages/provincial/provincial-approvals.html">Approval</a></li>
+      <li><a href="/pages/provincial/provincial-schools-view.html">Transfer Details</a></li>
+      <li><a href="/pages/provincial/provincial-zonal-reports.html">School Details</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main>
+  <h2>Zonal Reports</h2>
+  <div class="card">
+    <table id="reportTable">
+      <thead>
+        <tr>
+          <th>Zone</th>
+          <th>Schools</th>
+          <th>Teachers</th>
+          <th>Students</th>
+          <th>Remarks</th>
+        </tr>
+      </thead>
+      <tbody id="reportBody">
+        <tr><td colspan="5">Loading...</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2>Exam Results Summary</h2>
+  <div class="card">
+    <table id="examTable">
+      <thead>
+        <tr>
+          <th>Zone</th>
+          <th>Exam Type</th>
+          <th>Year</th>
+          <th>Passed</th>
+          <th>Failed</th>
+        </tr>
+      </thead>
+      <tbody id="examBody">
+        <tr><td colspan="5">Loading exam results...</td></tr>
+      </tbody>
+    </table>
+
+    <div class="charts">
+      <canvas id="barChart"></canvas>
+      <canvas id="pieChart"></canvas>
+    </div>
+  </div>
+</main>
+
+<script>
+  // 🔹 Load zonal reports
+  fetch('/provincial/zonal-reports')
+    .then(res => res.json())
+    .then(data => {
+      let html = "";
+      data.forEach(r => {
+        html += `<tr>
+          <td>${r.zone_name}</td>
+          <td>${r.schools}</td>
+          <td>${r.teachers}</td>
+          <td>${r.students}</td>
+          <td>${r.remarks}</td>
+        </tr>`;
+      });
+      document.getElementById("reportBody").innerHTML = html;
+    });
+
+  // 🔹 Load exam results and show charts
+  fetch('/provincial/exam-results')
+    .then(res => res.json())
+    .then(data => {
+      let tableHtml = "";
+      let labels = [], passData = [], failData = [];
+
+      data.forEach(r => {
+        tableHtml += `<tr>
+          <td>${r.zone_name}</td>
+          <td>${r.exam_type}</td>
+          <td>${r.year}</td>
+          <td>${r.passed}</td>
+          <td>${r.failed}</td>
+        </tr>`;
+        labels.push(r.zone_name + " " + r.exam_type);
+        passData.push(r.passed);
+        failData.push(r.failed);
+      });
+
+      document.getElementById("examBody").innerHTML = tableHtml;
+
+      // Bar Chart
+      new Chart(document.getElementById("barChart"), {
+        type: 'bar',
+        data: {
+          labels: labels,
+          datasets: [
+            { label: 'Passed', data: passData, backgroundColor: '#45D27A' },
+            { label: 'Failed', data: failData, backgroundColor: '#ff7675' }
+          ]
+        }
+      });
+
+      // Pie Chart (Overall Pass vs Fail)
+      const totalPassed = passData.reduce((a,b)=>a+b,0);
+      const totalFailed = failData.reduce((a,b)=>a+b,0);
+      new Chart(document.getElementById("pieChart"), {
+        type: 'pie',
+        data: {
+          labels: ['Passed', 'Failed'],
+          datasets: [{
+            data: [totalPassed, totalFailed],
+            backgroundColor: ['#55efc4', '#ff7675']
+          }]
+        }
+      });
+    });
+</script>
+
+<footer>
+  <p>© 2025 Central Province Education Ministry</p>
+</footer>
+
+</body>
+</html>

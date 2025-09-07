@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>provincial/provincial-portal.html</title>
+  <link rel="stylesheet" href="../css/style.css">
+  <style>
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: #f4f6f9;
+      margin: 0;
+    }
+    header {
+      background: #0C3C3C;
+      color: #fff;
+      padding: 15px;
+    }
+    header h1 { margin: 0; }
+    nav ul {
+      list-style: none;
+      padding: 0;
+      display: flex;
+      justify-content: center;
+      margin: 10px 0 0;
+    }
+    nav li { margin: 0 15px; }
+    nav a {
+      color: #fff;
+      text-decoration: none;
+      font-weight: bold;
+    }
+    main {
+      max-width: 1100px;
+      margin: 20px auto;
+      padding: 20px;
+      text-align: center;
+    }
+    h2 {
+      text-align: center;
+      color: #0C3C3C;
+      margin-bottom: 30px;
+    }
+    .portal-cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 20px;
+    }
+    .card {
+      background: #fff;
+      padding: 20px;
+      border-radius: 12px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+      text-align: center;
+      transition: transform 0.2s;
+    }
+    .card:hover {
+      transform: translateY(-5px);
+    }
+    .card img {
+      width: 80px;
+      height: 80px;
+      margin-bottom: 15px;
+    }
+    .card h3 {
+      color: #0C3C3C;
+      margin-bottom: 10px;
+    }
+    .card p {
+      font-size: 14px;
+      color: #555;
+      margin-bottom: 15px;
+    }
+    .btn {
+      display: inline-block;
+      background: #0C3C3C;
+      color: #fff;
+      padding: 8px 15px;
+      border-radius: 6px;
+      text-decoration: none;
+      font-size: 14px;
+      transition: 0.3s;
+    }
+    .btn:hover {
+      background: #45D27A;
+    }
+    footer {
+      background: #0C3C3C;
+      color: #fff;
+      text-align: center;
+      padding: 12px;
+      margin-top: 30px;
+    }
+  </style>
+</head>
+<body>
+<header>
+  <h1>Central Province Education Portal</h1>
+  <nav>
+    <ul>
+      <li><a href="../index.html">Home</a></li>
+      <li><a href="../about.html">About</a></li>
+      <li><a href="../circulars.html">Circulars</a></li>
+      <li><a href="../contact.html">Contact</a></li>
+      <li><a href="../login.html">Login</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main>
+  <h2>Welcome to Provincial Director Portal</h2>
+  <section class="portal-cards">
+
+    <!-- Approve Transfers -->
+    <div class="card">
+      <img src="https://cdn-icons-png.flaticon.com/512/1828/1828640.png" alt="Approve Icon">
+      <h3>Approve Transfers</h3>
+      <p>Review and approve transfer requests escalated from zonal directors.</p>
+      <a href="provincial-approvals.html" class="btn">Review</a>
+    </div>
+
+    <!-- Zonal Reports -->
+    <div class="card">
+      <img src="https://cdn-icons-png.flaticon.com/512/3135/3135673.png" alt="Reports Icon">
+      <h3>Zonal Reports</h3>
+      <p>View and analyze performance and activity reports submitted by zonal offices.</p>
+      <a href="provincial-zonal-reports.html" class="btn">View</a>
+    </div>
+
+    <!-- View Schools -->
+    <div class="card">
+      <img src="https://cdn-icons-png.flaticon.com/512/1048/1048953.png" alt="Schools Icon">
+      <h3>View Schools</h3>
+      <p>Access details of schools across the province including principals and staff strength.</p>
+      <a href="provincial-schools-view.html" class="btn">View</a>
+    </div>
+
+    <!-- Logout -->
+    <div class="card">
+      <img src="https://cdn-icons-png.flaticon.com/512/1828/1828490.png" alt="Logout Icon">
+      <h3>Logout</h3>
+      <p>Exit the portal securely and return to the login page.</p>
+      <form action="/logout" method="post" style="display:inline">
+  <button type="submit" class="btn danger">Logout</button>
+</form>
+    </div>
+
+  </section>
+</main>
+
+<footer>
+  <p>© 2025 Central Province Education Ministry | Provincial Director Portal</p>
+</footer>
+</body>
+</html>
